@@ -1,0 +1,1650 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chestionar Unificat - Complet</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .form-content {
+            padding: 30px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+            display: none;
+        }
+        
+        .section.active {
+            display: block;
+        }
+        
+        .section-title {
+            font-size: 22px;
+            color: #667eea;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+        
+        .section-description {
+            background: #f0f4ff;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            color: #333;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 500;
+            color: #333;
+            font-size: 15px;
+        }
+        
+        .form-group input[type="text"],
+        .form-group input[type="date"],
+        .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+            font-family: inherit;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 5px rgba(102, 126, 234, 0.3);
+        }
+        
+        .radio-group,
+        .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .radio-group label,
+        .checkbox-group label {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0;
+            cursor: pointer;
+            font-weight: normal;
+        }
+        
+        .radio-group input[type="radio"],
+        .checkbox-group input[type="checkbox"] {
+            margin-right: 10px;
+            cursor: pointer;
+            width: 18px;
+            height: 18px;
+        }
+        
+        .likert-scale {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .likert-scale label {
+            text-align: center;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 12px;
+        }
+        
+        .likert-scale input[type="radio"] {
+            display: none;
+        }
+        
+        .likert-scale input[type="radio"]:checked + label {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+        
+        .likert-scale label:hover {
+            border-color: #667eea;
+        }
+        
+        .consent-box {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            border-radius: 5px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .consent-box h3 {
+            color: #856404;
+            margin-bottom: 10px;
+        }
+        
+        .consent-box p {
+            color: #856404;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+        
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+        }
+        
+        .nav-button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background 0.3s;
+        }
+        
+        .nav-button:hover {
+            background: #764ba2;
+        }
+        
+        .nav-button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        
+        .section-indicator {
+            font-size: 14px;
+            color: #666;
+            font-weight: 500;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 4px;
+            background: #eee;
+            margin-bottom: 20px;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            width: 0%;
+            transition: width 0.3s;
+        }
+        
+        .submit-button {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            width: 100%;
+            transition: background 0.3s;
+            margin-top: 20px;
+        }
+        
+        .submit-button:hover {
+            background: #218838;
+        }
+        
+        .success-message {
+            display: none;
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        
+        .success-message.show {
+            display: block;
+        }
+        
+        .frequency-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 8px;
+            margin-top: 10px;
+        }
+        
+        .frequency-options label {
+            padding: 8px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 11px;
+        }
+        
+        .frequency-options input[type="radio"] {
+            display: none;
+        }
+        
+        .frequency-options input[type="radio"]:checked + label {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+        
+        .frequency-options label:hover {
+            border-color: #667eea;
+        }
+        
+        .food-category {
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .food-category h4 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📋 Chestionar Unificat - Complet</h1>
+            <p>Studiu privind nutriția și sănătatea mentală</p>
+        </div>
+        
+        <div class="form-content">
+            <div class="progress-bar">
+                <div class="progress-fill"></div>
+            </div>
+            
+            <form id="mainForm">
+                <!-- SECȚIUNEA 0: CONSIMȚĂMÂNT INFORMAT -->
+                <div class="section active" data-section="0">
+                    <div class="section-title">📋 Consimțământ Informat</div>
+                    
+                    <div class="consent-box">
+                        <h3>Informații Importante</h3>
+                        <p><strong>Scopul studiului:</strong> Acest studiu evaluează relația dintre nutriție și sănătatea mentală.</p>
+                        <p><strong>Confidențialitate:</strong> Toate răspunsurile tale vor fi tratate cu maximă confidențialitate și vor fi utilizate doar în scopuri de cercetare.</p>
+                        <p><strong>Voluntariat:</strong> Participarea este complet voluntară. Poți refuza să răspunzi la orice întrebare.</p>
+                        <p><strong>Timp estimat:</strong> Completarea acestui chestionar va dura aproximativ 45-60 de minute.</p>
+                        <p><strong>Răspunsuri sincere:</strong> Te rug să răspunzi cât mai sincer posibil, bazat pe propria ta experiență și convingeri.</p>
+                        
+                        <div class="checkbox-group">
+                            <label>
+                                <input type="checkbox" id="consentCheck" required>
+                                Confirm că am citit și înțeles informațiile de mai sus și accept să particip la acest studiu
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="studyId">Numărul de studiu (ID):</label>
+                        <input type="text" id="studyId" name="studyId" placeholder="Ex: STUDY-001" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="dateOfBirth">Data nașterii:</label>
+                        <input type="date" id="dateOfBirth" name="dateOfBirth" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Gen:</label>
+                        <div class="radio-group">
+                            <label>
+                                <input type="radio" name="gender" value="M" required>
+                                Bărbat
+                            </label>
+                            <label>
+                                <input type="radio" name="gender" value="F" required>
+                                Femeie
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- SECȚIUNEA 1: FOOD FREQUENCY QUESTIONNAIRE (COMPLET - 11 PAGINI) -->
+                <div class="section" data-section="1">
+                    <div class="section-title">🍽️ Secțiunea 1: Chestionar Frecvență Alimentară (Pagina 1/4)</div>
+                    
+                    <div class="section-description">
+                        Pentru fiecare aliment, selectează cât de des l-ai consumat în ultimul an. Opțiuni: Niciodată, 1-3/lună, 1/săpt, 2-4/săpt, 5-6/săpt, 1/zi, 2-3/zi, 4-5/zi, 6+/zi
+                    </div>
+                    
+                    <!-- PÂINE ȘI BISCUIȚI SĂRATI -->
+                    <div class="food-category">
+                        <h4>🍞 Pâine și Biscuiți Sărati</h4>
+                        
+                        <div class="form-group">
+                            <label>Pâine albă și chifle (o felie):</label>
+                            <div class="frequency-options">
+                                <input type="radio" name="whiteBread" value="never" id="wb1"><label for="wb1">Niciodată</label>
+                                <input type="radio" name="whiteBread" value="1-3month" id="wb2"><label for="wb2">1-3/lună</label>
+                                <input type="radio" name="whiteBread" value="1week" id="wb3"><label for="wb3">1/săpt</label>
+                                <input type="radio" name="whiteBread" value="2-4week" id="wb4"><label for="wb4">2-4/săpt</label>
+                                <input type="radio" name="whiteBread" value="5-6week" id="wb5"><label for="wb5">5-6/săpt</label>
+                                <input type="radio" name="whiteBread" value="1day" id="wb6"><label for="wb6">1/zi</label>
+                                <input type="radio" name="whiteBread" value="2-3day" id="wb7"><label for="wb7">2-3/zi</label>
+                                <input type="radio" name="whiteBread" value="4-5day" id="wb8"><label for="wb8">4-5/zi</label>
+                                <input type="radio" name="whiteBread" value="6plus" id="wb9"><label for="wb9">6+/zi</label>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Pâine brună și chifle (o felie):</label>
+                            <div class="frequency-options">
+                                <input type="radio" name="brownBread" value="never" id="bb1"><label for="bb1">Niciodată</label>
+                                <input type="radio" name="brownBread" value="1-3month" id="bb2"><label for="bb2">1-3/lună</label>
+                                <input type="radio" name="brownBread" value="1week" id="bb3"><label for="bb3">1/săpt</label>
+                                <input type="radio" name="brownBread" value="2-4week" id="bb4"><label for="bb4">2-4/săpt</label>
+                                <input type="radio" name="brownBread" value="5-6week" id="bb5"><label for="bb5">5-6/săpt</label>
+                                <input type="radio" name="brownBread" value="1day" id="bb6"><label for="bb6">1/zi</label>
+                                <input type="radio" name="brownBread" value="2-3day" id="bb7"><label for="bb7">2-3/zi</label>
+                                <input type="radio" name="brownBread" value="4-5day" id="bb8"><label for="bb8">4-5/zi</label>
+                                <input type="radio" name="brownBread" value="6plus" id="bb9"><label for="bb9">6+/zi</label>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Pâine integrală (o felie):</label>
+                            <div class="frequency-options">
+                                <input type="radio" name="wholewheatBread" value="never" id="ww1"><label for="ww1">Niciodată</label>
+                                <input type="radio" name="wholewheatBread" value="1-3month" id="ww2"><label for="ww2">1-3/lună</label>
+                                <input type="radio" name="wholewheatBread" value="1week" id="ww3"><label for="ww3">1/săpt</label>
+                                <input type="radio" name="wholewheatBread" value="2-4week" id="ww4"><label for="ww4">2-4/săpt</label>
+                                <input type="radio" name="wholewheatBread" value="5-6week" id="ww5"><label for="ww5">5-6/săpt</label>
+                                <input type="radio" name="wholewheatBread" value="1day" id="ww6"><label for="ww6">1/zi</label>
+                                <input type="radio" name="wholewheatBread" value="2-3day" id="ww7"><label for="ww7">2-3/zi</label>
+                                <input type="radio" name="wholewheatBread" value="4-5day" id="ww8"><label for="ww8">4-5/zi</label>
+                                <input type="radio" name="wholewheatBread" value="6plus" id="ww9"><label for="ww9">6+/zi</label>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Cereale pentru mic dejun (o porție):</label>
+                            <div class="frequency-options">
+                                <input type="radio" name="cereals" value="never" id="cr1"><label for="cr1">Niciodată</label>
+                                <input type="radio" name="cereals" value="1-3month" id="cr2"><label for="cr2">1-3/lună</label>
+                                <input type="radio" name="cereals" value="1week" id="cr3"><label for="cr3">1/săpt</label>
+                                <input type="radio" name="cereals" value="2-4week" id="cr4"><label for="cr4">2-4/săpt</label>
+                                <input type="radio" name="cereals" value="5-6week" id="cr5"><label for="cr5">5-6/săpt</label>
+                                <input type="radio" name="cereals" value="1day" id="cr6"><label for="cr6">1/zi</label>
+                                <input type="radio" name="cereals" value="2-3day" id="cr7"><label for="cr7">2-3/zi</label>
+                                <input type="radio" name="cereals" value="4-5day" id="cr8"><label for="cr8">4-5/zi</label>
+                                <input type="radio" name="cereals" value="6plus" id="cr9"><label for="cr9">6+/zi</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- CARNE ȘI PEȘTE -->
+                    <div class="food-category">
+                        <h4>🥩 Carne și Pește</h4>
+                        
+                        <div class="form-group">
+                            <label>Vită: friptură, cotlet, tocătură, mâncare (porție medie):</label>
+                            <div class="frequency-options">
+                                <input type="radio" name="beef" value="never" id="bf1"><label for="bf1">Niciodată</label>
+                                <input type="radio" name="beef" value="1-3month" id="bf2"><label for="bf2">1-3/lună</label>
+                                <input type="radio" name="beef" value="1week" id="bf3"><label for="bf3">1/săpt</label>
+                                <input type="radio" name="beef" value="2-4week" id="bf4"><label for="bf4">2-4/săpt</label>
+                                <input type="radio" name="beef" value="5-6week" id="bf5"><label for="bf5">5-6/săpt</label>
+                                <input type="radio" name="beef" value="1day" id="bf6"><label for="bf6">1/zi</label>
+                                <input type="radio" name="beef" value="2-3day" id="bf7"><label for="bf7">2-3/zi</label>
+                                <input type="radio" name="beef" value="4-5day" id="bf8"><label for="bf8">4-5/zi</label>
+                                <input type="radio" name="beef" value="6plus" id="bf9"><label for="bf9">6+/zi</label>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Porc: friptură, cotlet, tocătură, mâncare (porție medie):</label>
+                            <div class="frequency-options">
+                                <input type="radio" name="pork" value="never" id="pk1"><label for="pk1">Niciodată</label>
+                                <input type="radio" name="pork" value="1-3month" id="pk2"><label for="pk2">1-3/lună</label>
+                                <input type="radio" name="pork" value="1week" id="pk3"><label for="pk3">1/săpt</label>
+                                <input type="radio" name="pork" value="2-4week" id="pk4"><label for="pk4">2-4/săpt</label>
+                                <input type="radio" name="pork" value="5-6week" id="pk5"><label for="pk5">5-6/săpt</label>
+                                <input type="radio" name="pork" value="1day" id="pk6"><label for="pk6">1/zi</label>
+                                <input type="radio" name="pork" value="2-3day" id="pk7"><label for="pk7">2-3/zi</label>
+                                <input type="radio" name="pork" value="4-5day" id="pk8"><label for="pk8">4-5/zi</label>
+                                <input type="radio" name="pork" value="6plus" id="pk9"><label for="pk9">6+/zi</label>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Pui sau alte păsări (porție medie):</label>
+                            <div class="frequency-options">
+                                <input type="radio" name="chicken" value="never" id="ch1"><label for="ch1">Niciodată</label>
+                                <input type="radio" name="chicken" value="1-3month" id="ch2"><label for="ch2">1-3/lună</label>
+                                <input type="radio" name="chicken" value="1week" id="ch3"><label for="ch3">1/săpt</label>
+                                <input type="radio" name="chicken" value="2-4week" id="ch4"><label for="ch4">2-4/săpt</label>
+                                <input type="radio" name="chicken" value="5-6week" id="ch5"><label for="ch5">5-6/săpt</label>
+                                <input type="radio" name="chicken" value="1day" id="ch6"><label for="ch6">1/zi</label>
+                                <input type="radio" name="chicken" value="2-3day" id="ch7"><label for="ch7">2-3/zi</label>
+                                <input type="radio" name="chicken" value="4-5day" id="ch8"><label for="ch8">4-5/zi</label>
+                                <input type="radio" name="chicken" value="6plus" id="ch9"><label for="ch9">6+/zi</label>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Pește alb proaspăt sau congelat (porție medie):</label>
+                            <div class="frequency-options">
+                                <input type="radio" name="whiteFish" value="never" id="wf1"><label for="wf1">Niciodată</label>
+                                <input type="radio" name="whiteFish" value="1-3month" id="wf2"><label for="wf2">1-3/lună</label>
+                                <input type="radio" name="whiteFish" value="1week" id="wf3"><label for="wf3">1/săpt</label>
+                                <input type="radio" name="whiteFish" value="2-4week" id="wf4"><label for="wf4">2-4/săpt</label>
+                                <input type="radio" name="whiteFish" value="5-6week" id="wf5"><label for="wf5">5-6/săpt</label>
+                                <input type="radio" name="whiteFish" value="1day" id="wf6"><label for="wf6">1/zi</label>
+                                <input type="radio" name="whiteFish" value="2-3day" id="wf7"><label for="wf7">2-3/zi</label>
+                                <input type="radio" name="whiteFish" value="4-5day" id="wf8"><label for="wf8">4-5/zi</label>
+                                <input type="radio" name="whiteFish" value="6plus" id="wf9"><label for="wf9">6+/zi</label>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Pește gras proaspăt sau conservat (macrou, ton, somon, sardine):</label>
+                            <div class="frequency-options">
+                                <input type="radio" name="oilyFish" value="never" id="of1"><label for="of1">Niciodată</label>
+                                <input type="radio" name="oilyFish" value="1-3month" id="of2"><label for="of2">1-3/lună</label>
+                                <input type="radio" name="oilyFish" value="1week" id="of3"><label for="of3">1/săpt</label>
+                                <input type="radio" name="oilyFish" value="2-4week" id="of4"><label for="of4">2-4/săpt</label>
+                                <input type="radio" name="oilyFish" value="5-6week" id="of5"><label for="of5">5-6/săpt</label>
+                                <input type="radio" name="oilyFish" value="1day" id="of6"><label for="of6">1/zi</label>
+                                <input type="radio" name="oilyFish" value="2-3day" id="of7"><label for="of7">2-3/zi</label>
+                                <input type="radio" name="oilyFish" value="4-5day" id="of8"><label for="of8">4-5/zi</label>
+                                <input type="radio" name="oilyFish" value="6plus" id="of9"><label for="of9">6+/zi</label>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Carne procesată (șuncă, bacon, carne de vită tocată congelată):</label>
+                            <div class="frequency-options">
+                                <input type="radio" name="processedMeat" value="never" id="pm1"><label for="pm1">Niciodată</label>
+                                <input type="radio" name="processedMeat" value="1-3month" id="pm2"><label for="pm2">1-3/lună</label>
+                                <input type="radio" name="processedMeat" value="1week" id="pm3"><label for="pm3">1/săpt</label>
+                                <input type="radio" name="processedMeat" value="2-4week" id="pm4"><label for="pm4">2-4/săpt</label>
+                                <input type="radio" name="processedMeat" value="5-6week" id="pm5"><label for="pm5">5-6/săpt</label>
+                                <input type="radio" name="processedMeat" value="1day" id="pm6"><label for="pm6">1/zi</label>
+                                <input type="radio" name="processedMeat" value="2-3day" id="pm7"><label for="pm7">2-3/zi</label>
+                                <input type="radio" name="processedMeat" value="4-5day" id="pm8"><label for="pm8">4-5/zi</label>
+                                <input type="radio" name="processedMeat" value="6plus" id="pm9"><label for="pm9">6+/zi</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- PRODUSE LACTATE ȘI GRĂSIMI -->
+                    <div class="food-category">
+                        <h4>🥛 Produse Lactate și Grăsimi</h4>
+                        
+                        <div class="form-group">
+                            <label>Brânză (o porție):</label>
+                            <div class="frequency-options">
+                                <input type="radio" name="cheese" value="never" id="cz1"><label for="cz1">Niciodată</label>
+                                <input type="radio" name="cheese" value="1-3month" id="cz2"><label for="cz2">1-3/lună</label>
+                                <input type="radio" name="cheese" value="1week" id="cz3"><label for="cz3">1/săpt</label>
+                                <input type="radio" name="cheese" value="2-4week" id="cz4"><label for="cz4">2-4/săpt</label>
+                                <input type="radio" name="cheese" value="5-6week" id="cz5"><label for="cz5">5-6/săpt</label>
+                                <input type="radio" name="cheese" value="1day" id="cz6"><label for="cz6">1/zi</label>
+                                <input type="radio" name="cheese" value="2-3day" id="cz7"><label for="cz7">2-3/zi</label>
+                                <input type="radio" name="cheese" value="4-5day" id="cz8"><label for="cz8">4-5/zi</label>
+                                <input type="radio" name="cheese" value="6plus" id="cz9"><label for="cz9">6+/zi</label>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Iaurt (o porție):</label>
+                            <div class="frequency-options">
+                                <input type="radio" name="yogurt" value="never" id="yg1"><label for="yg1">Niciodată</label>
+                                <input type="radio" name="yogurt" value="1-3month" id="yg2"><label for="yg2">1-3/lună</label>
+                                <input type="radio" name="yogurt" value="1week" id="yg3"><label for="yg3">1/săpt</label>
+                                <input type="radio" name="yogurt" value="2-4week" id="yg4"><label for="yg4">2-4/săpt</label>
+                                <input type="radio" name="yogurt" value="5-6week" id="yg5"><label for="yg5">5-6/săpt</label>
+                                <input type="radio" name="yogurt" value="1day" id="yg6"><label for="yg6">1/zi</label>
+                                <input type="radio" name="yogurt" value="2-3day" id="yg7"><label for="yg7">2-3/zi</label>
+                                <input type="radio" name="yogurt" value="4-5day" id="yg8"><label for="yg8">4-5/zi</label>
+                                <input type="radio" name="yogurt" value="6plus" id="yg9"><label for="yg9">6+/zi</label>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Ce tip de lapte consumi cel mai des?</label>
+                            <div class="radio-group">
+                                <label><input type="radio" name="milkType" value="fullCream"> Lapte integral</label>
+                                <label><input type="radio" name="milkType" value="semiSkimmed"> Lapte semi-degresat</label>
+                                <label><input type="radio" name="milkType" value="skimmed"> Lapte degresat</label>
+                                <label><input type="radio" name="milkType" value="soya"> Lapte de soia</label>
+                                <label><input type="radio" name="milkType" value="none"> Nu consum lapte</label>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Ce tip de grăsime folosești cel mai des pentru gătit?</label>
+                            <div class="radio-group">
+                                <label><input type="radio" name="cookingFat" value="butter"> Unt</label>
+                                <label><input type="radio" name="cookingFat" value="vegetableOil"> Ulei vegetal</label>
+                                <label><input type="radio" name="cookingFat" value="margarine"> Margarină</label>
+                                <label><input type="radio" name="cookingFat" value="lard"> Untură/Grăsime</label>
+                                <label><input type="radio" name="cookingFat" value="none"> Nu gătesc</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- FRUCTE ȘI LEGUME -->
+                    <div class="food-category">
+                        <h4>🥗 Fructe și Legume</h4>
+                        
+                        <div class="form-group">
+                            <label>Mere (o fructă):</label>
+                            <div class="frequency-options">
+                                <input type="radio" name="apples" value="never" id="ap1"><label for="ap1">Niciodată</label>
+                                <input type="radio" name="apples" value="1-3month" id="ap2"><label for="ap2">1-3/lună</label>
+                                <input type="radio" name="apples" value="1week" id="ap3"><label for="ap3">1/săpt</label>
+                                <input type="radio" name="apples" value="2-4week" id="ap4"><label for="ap4">2-4/săpt</label>
+                                <input type="radio" name="apples" value="5-6week" id="ap5"><label for="ap5">5-6/săpt</label>
+                                <input type="radio" name="apples" value="1day" id="ap6"><label for="ap6">1/zi</label>
+                                <input type="radio" name="apples" value="2-3day" id="ap7"><label for="ap7">2-3/zi</label>
+                                <input type="radio" name="apples" value="4-5day" id="ap8"><label for="ap8">4-5/zi</label>
+                                <input type="radio" name="apples" value="6plus" id="ap9"><label for="ap9">6+/zi</label>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Portocale (o fructă):</label>
+                            <div class="frequency-options">
+                                <input type="radio" name="oranges" value="never" id="or1"><label for="or1">Niciodată</label>
+                                <input type="radio" name="oranges" value="1-3month" id="or2"><label for="or2">1-3/lună</label>
+                                <input type="radio" name="oranges" value="1week" id="or3"><label for="or3">1/săpt</label>
+                                <input type="radio" name="oranges" value="2-4week" id="or4"><label for="or4">2-4/săpt</label>
+                                <input type="radio" name="oranges" value="5-6week" id="or5"><label for="or5">5-6/săpt</label>
+                                <input type="radio" name="oranges" value="1day" id="or6"><label for="or6">1/zi</label>
+                                <input type="radio" name="oranges" value="2-3day" id="or7"><label for="or7">2-3/zi</label>
+                                <input type="radio" name="oranges" value="4-5day" id="or8"><label for="or8">4-5/zi</label>
+                                <input type="radio" name="oranges" value="6plus" id="or9"><label for="or9">6+/zi</label>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Banane (o fructă):</label>
+                            <div class="frequency-options">
+                                <input type="radio" name="bananas" value="never" id="bn1"><label for="bn1">Niciodată</label>
+                                <input type="radio" name="bananas" value="1-3month" id="bn2"><label for="bn2">1-3/lună</label>
+                                <input type="radio" name="bananas" value="1week" id="bn3"><label for="bn3">1/săpt</label>
+                                <input type="radio" name="bananas" value="2-4week" id="bn4"><label for="bn4">2-4/săpt</label>
+                                <input type="radio" name="bananas" value="5-6week" id="bn5"><label for="bn5">5-6/săpt</label>
+                                <input type="radio" name="bananas" value="1day" id="bn6"><label for="bn6">1/zi</label>
+                                <input type="radio" name="bananas" value="2-3day" id="bn7"><label for="bn7">2-3/zi</label>
+                                <input type="radio" name="bananas" value="4-5day" id="bn8"><label for="bn8">4-5/zi</label>
+                                <input type="radio" name="bananas" value="6plus" id="bn9"><label for="bn9">6+/zi</label>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Alte fructe (o porție):</label>
+                            <div class="frequency-options">
+                                <input type="radio" name="otherFruits" value="never" id="of1"><label for="of1">Niciodată</label>
+                                <input type="radio" name="otherFruits" value="1-3month" id="of2"><label for="of2">1-3/lună</label>
+                                <input type="radio" name="otherFruits" value="1week" id="of3"><label for="of3">1/săpt</label>
+                                <input type="radio" name="otherFruits" value="2-4week" id="of4"><label for="of4">2-4/săpt</label>
+                                <input type="radio" name="otherFruits" value="5-6week" id="of5"><label for="of5">5-6/săpt</label>
+                                <input type="radio" name="otherFruits" value="1day" id="of6"><label for="of6">1/zi</label>
+                                <input type="radio" name="otherFruits" value="2-3day" id="of7"><label for="of7">2-3/zi</label>
+                                <input type="radio" name="otherFruits" value="4-5day" id="of8"><label for="of8">4-5/zi</label>
+                                <input type="radio" name="otherFruits" value="6plus" id="of9"><label for="of9">6+/zi</label>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Salată verde (o porție):</label>
+                            <div class="frequency-options">
+                                <input type="radio" name="greenSalad" value="never" id="gs1"><label for="gs1">Niciodată</label>
+                                <input type="radio" name="greenSalad" value="1-3month" id="gs2"><label for="gs2">1-3/lună</label>
+                                <input type="radio" name="greenSalad" value="1week" id="gs3"><label for="gs3">1/săpt</label>
+                                <input type="radio" name="greenSalad" value="2-4week" id="gs4"><label for="gs4">2-4/săpt</label>
+                                <input type="radio" name="greenSalad" value="5-6week" id="gs5"><label for="gs5">5-6/săpt</label>
+                                <input type="radio" name="greenSalad" value="1day" id="gs6"><label for="gs6">1/zi</label>
+                                <input type="radio" name="greenSalad" value="2-3day" id="gs7"><label for="gs7">2-3/zi</label>
+                                <input type="radio" name="greenSalad" value="4-5day" id="gs8"><label for="gs8">4-5/zi</label>
+                                <input type="radio" name="greenSalad" value="6plus" id="gs9"><label for="gs9">6+/zi</label>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Legume gătite (o porție):</label>
+                            <div class="frequency-options">
+                                <input type="radio" name="cookedVegetables" value="never" id="cv1"><label for="cv1">Niciodată</label>
+                                <input type="radio" name="cookedVegetables" value="1-3month" id="cv2"><label for="cv2">1-3/lună</label>
+                                <input type="radio" name="cookedVegetables" value="1week" id="cv3"><label for="cv3">1/săpt</label>
+                                <input type="radio" name="cookedVegetables" value="2-4week" id="cv4"><label for="cv4">2-4/săpt</label>
+                                <input type="radio" name="cookedVegetables" value="5-6week" id="cv5"><label for="cv5">5-6/săpt</label>
+                                <input type="radio" name="cookedVegetables" value="1day" id="cv6"><label for="cv6">1/zi</label>
+                                <input type="radio" name="cookedVegetables" value="2-3day" id="cv7"><label for="cv7">2-3/zi</label>
+                                <input type="radio" name="cookedVegetables" value="4-5day" id="cv8"><label for="cv8">4-5/zi</label>
+                                <input type="radio" name="cookedVegetables" value="6plus" id="cv9"><label for="cv9">6+/zi</label>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Cartofi (o porție):</label>
+                            <div class="frequency-options">
+                                <input type="radio" name="potatoes" value="never" id="pt1"><label for="pt1">Niciodată</label>
+                                <input type="radio" name="potatoes" value="1-3month" id="pt2"><label for="pt2">1-3/lună</label>
+                                <input type="radio" name="potatoes" value="1week" id="pt3"><label for="pt3">1/săpt</label>
+                                <input type="radio" name="potatoes" value="2-4week" id="pt4"><label for="pt4">2-4/săpt</label>
+                                <input type="radio" name="potatoes" value="5-6week" id="pt5"><label for="pt5">5-6/săpt</label>
+                                <input type="radio" name="potatoes" value="1day" id="pt6"><label for="pt6">1/zi</label>
+                                <input type="radio" name="potatoes" value="2-3day" id="pt7"><label for="pt7">2-3/zi</label>
+                                <input type="radio" name="potatoes" value="4-5day" id="pt8"><label for="pt8">4-5/zi</label>
+                                <input type="radio" name="potatoes" value="6plus" id="pt9"><label for="pt9">6+/zi</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- CEREALE ȘI LEGUMINOASE -->
+                    <div class="food-category">
+                        <h4>🌾 Cereale și Leguminoase</h4>
+                        
+                        <div class="form-group">
+                            <label>Orez (o porție):</label>
+                            <div class="frequency-options">
+                                <input type="radio" name="rice" value="never" id="rc1"><label for="rc1">Niciodată</label>
+                                <input type="radio" name="rice" value="1-3month" id="rc2"><label for="rc2">1-3/lună</label>
+                                <input type="radio" name="rice" value="1week" id="rc3"><label for="rc3">1/săpt</label>
+                                <input type="radio" name="rice" value="2-4week" id="rc4"><label for="rc4">2-4/săpt</label>
+                                <input type="radio" name="rice" value="5-6week" id="rc5"><label for="rc5">5-6/săpt</label>
+                                <input type="radio" name="rice" value="1day" id="rc6"><label for="rc6">1/zi</label>
+                                <input type="radio" name="rice" value="2-3day" id="rc7"><label for="rc7">2-3/zi</label>
+                                <input type="radio" name="rice" value="4-5day" id="rc8"><label for="rc8">4-5/zi</label>
+                                <input type="radio" name="rice" value="6plus" id="rc9"><label for="rc9">6+/zi</label>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Paste (o porție):</label>
+                            <div class="frequency-options">
+                                <input type="radio" name="pasta" value="never" id="ps1"><label for="ps1">Niciodată</label>
+                                <input type="radio" name="pasta" value="1-3month" id="ps2"><label for="ps2">1-3/lună</label>
+                                <input type="radio" name="pasta" value="1week" id="ps3"><label for="ps3">1/săpt</label>
+                                <input type="radio" name="pasta" value="2-4week" id="ps4"><label for="ps4">2-4/săpt</label>
+                                <input type="radio" name="pasta" value="5-6week" id="ps5"><label for="ps5">5-6/săpt</label>
+                                <input type="radio" name="pasta" value="1day" id="ps6"><label for="ps6">1/zi</label>
+                                <input type="radio" name="pasta" value="2-3day" id="ps7"><label for="ps7">2-3/zi</label>
+                                <input type="radio" name="pasta" value="4-5day" id="ps8"><label for="ps8">4-5/zi</label>
+                                <input type="radio" name="pasta" value="6plus" id="ps9"><label for="ps9">6+/zi</label>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Fasole (o porție):</label>
+                            <div class="frequency-options">
+                                <input type="radio" name="beans" value="never" id="bs1"><label for="bs1">Niciodată</label>
+                                <input type="radio" name="beans" value="1-3month" id="bs2"><label for="bs2">1-3/lună</label>
+                                <input type="radio" name="beans" value="1week" id="bs3"><label for="bs3">1/săpt</label>
+                                <input type="radio" name="beans" value="2-4week" id="bs4"><label for="bs4">2-4/săpt</label>
+                                <input type="radio" name="beans" value="5-6week" id="bs5"><label for="bs5">5-6/săpt</label>
+                                <input type="radio" name="beans" value="1day" id="bs6"><label for="bs6">1/zi</label>
+                                <input type="radio" name="beans" value="2-3day" id="bs7"><label for="bs7">2-3/zi</label>
+                                <input type="radio" name="beans" value="4-5day" id="bs8"><label for="bs8">4-5/zi</label>
+                                <input type="radio" name="beans" value="6plus" id="bs9"><label for="bs9">6+/zi</label>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Nuci și semințe (o porție):</label>
+                            <div class="frequency-options">
+                                <input type="radio" name="nutsSeeds" value="never" id="ns1"><label for="ns1">Niciodată</label>
+                                <input type="radio" name="nutsSeeds" value="1-3month" id="ns2"><label for="ns2">1-3/lună</label>
+                                <input type="radio" name="nutsSeeds" value="1week" id="ns3"><label for="ns3">1/săpt</label>
+                                <input type="radio" name="nutsSeeds" value="2-4week" id="ns4"><label for="ns4">2-4/săpt</label>
+                                <input type="radio" name="nutsSeeds" value="5-6week" id="ns5"><label for="ns5">5-6/săpt</label>
+                                <input type="radio" name="nutsSeeds" value="1day" id="ns6"><label for="ns6">1/zi</label>
+                                <input type="radio" name="nutsSeeds" value="2-3day" id="ns7"><label for="ns7">2-3/zi</label>
+                                <input type="radio" name="nutsSeeds" value="4-5day" id="ns8"><label for="ns8">4-5/zi</label>
+                                <input type="radio" name="nutsSeeds" value="6plus" id="ns9"><label for="ns9">6+/zi</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- BĂUTURI ȘI DULCIURI -->
+                    <div class="food-category">
+                        <h4>🥤 Băuturi și Dulciuri</h4>
+                        
+                        <div class="form-group">
+                            <label>Apă (pahare pe zi):</label>
+                            <div class="frequency-options">
+                                <input type="radio" name="water" value="0-2" id="wt1"><label for="wt1">0-2</label>
+                                <input type="radio" name="water" value="3-4" id="wt2"><label for="wt2">3-4</label>
+                                <input type="radio" name="water" value="5-6" id="wt3"><label for="wt3">5-6</label>
+                                <input type="radio" name="water" value="7-8" id="wt4"><label for="wt4">7-8</label>
+                                <input type="radio" name="water" value="9plus" id="wt5"><label for="wt5">9+</label>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Ceai/Cafea (o cană):</label>
+                            <div class="frequency-options">
+                                <input type="radio" name="teaCoffee" value="never" id="tc1"><label for="tc1">Niciodată</label>
+                                <input type="radio" name="teaCoffee" value="1-3month" id="tc2"><label for="tc2">1-3/lună</label>
+                                <input type="radio" name="teaCoffee" value="1week" id="tc3"><label for="tc3">1/săpt</label>
+                                <input type="radio" name="teaCoffee" value="2-4week" id="tc4"><label for="tc4">2-4/săpt</label>
+                                <input type="radio" name="teaCoffee" value="5-6week" id="tc5"><label for="tc5">5-6/săpt</label>
+                                <input type="radio" name="teaCoffee" value="1day" id="tc6"><label for="tc6">1/zi</label>
+                                <input type="radio" name="teaCoffee" value="2-3day" id="tc7"><label for="tc7">2-3/zi</label>
+                                <input type="radio" name="teaCoffee" value="4-5day" id="tc8"><label for="tc8">4-5/zi</label>
+                                <input type="radio" name="teaCoffee" value="6plus" id="tc9"><label for="tc9">6+/zi</label>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Băuturi cu zahăr (o pahar):</label>
+                            <div class="frequency-options">
+                                <input type="radio" name="sugaryDrinks" value="never" id="sd1"><label for="sd1">Niciodată</label>
+                                <input type="radio" name="sugaryDrinks" value="1-3month" id="sd2"><label for="sd2">1-3/lună</label>
+                                <input type="radio" name="sugaryDrinks" value="1week" id="sd3"><label for="sd3">1/săpt</label>
+                                <input type="radio" name="sugaryDrinks" value="2-4week" id="sd4"><label for="sd4">2-4/săpt</label>
+                                <input type="radio" name="sugaryDrinks" value="5-6week" id="sd5"><label for="sd5">5-6/săpt</label>
+                                <input type="radio" name="sugaryDrinks" value="1day" id="sd6"><label for="sd6">1/zi</label>
+                                <input type="radio" name="sugaryDrinks" value="2-3day" id="sd7"><label for="sd7">2-3/zi</label>
+                                <input type="radio" name="sugaryDrinks" value="4-5day" id="sd8"><label for="sd8">4-5/zi</label>
+                                <input type="radio" name="sugaryDrinks" value="6plus" id="sd9"><label for="sd9">6+/zi</label>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Dulciuri/Bomboane (o porție):</label>
+                            <div class="frequency-options">
+                                <input type="radio" name="sweets" value="never" id="sw1"><label for="sw1">Niciodată</label>
+                                <input type="radio" name="sweets" value="1-3month" id="sw2"><label for="sw2">1-3/lună</label>
+                                <input type="radio" name="sweets" value="1week" id="sw3"><label for="sw3">1/săpt</label>
+                                <input type="radio" name="sweets" value="2-4week" id="sw4"><label for="sw4">2-4/săpt</label>
+                                <input type="radio" name="sweets" value="5-6week" id="sw5"><label for="sw5">5-6/săpt</label>
+                                <input type="radio" name="sweets" value="1day" id="sw6"><label for="sw6">1/zi</label>
+                                <input type="radio" name="sweets" value="2-3day" id="sw7"><label for="sw7">2-3/zi</label>
+                                <input type="radio" name="sweets" value="4-5day" id="sw8"><label for="sw8">4-5/zi</label>
+                                <input type="radio" name="sweets" value="6plus" id="sw9"><label for="sw9">6+/zi</label>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Alcool (o băutură):</label>
+                            <div class="frequency-options">
+                                <input type="radio" name="alcohol" value="never" id="al1"><label for="al1">Niciodată</label>
+                                <input type="radio" name="alcohol" value="1-3month" id="al2"><label for="al2">1-3/lună</label>
+                                <input type="radio" name="alcohol" value="1week" id="al3"><label for="al3">1/săpt</label>
+                                <input type="radio" name="alcohol" value="2-4week" id="al4"><label for="al4">2-4/săpt</label>
+                                <input type="radio" name="alcohol" value="5-6week" id="al5"><label for="al5">5-6/săpt</label>
+                                <input type="radio" name="alcohol" value="1day" id="al6"><label for="al6">1/zi</label>
+                                <input type="radio" name="alcohol" value="2-3day" id="al7"><label for="al7">2-3/zi</label>
+                                <input type="radio" name="alcohol" value="4-5day" id="al8"><label for="al8">4-5/zi</label>
+                                <input type="radio" name="alcohol" value="6plus" id="al9"><label for="al9">6+/zi</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- PRODUSE LACTATE SUPLIMENTARE -->
+                    <div class="food-category">
+                        <h4>🥛 Produse Lactate Suplimentare</h4>
+                        
+                        <div class="form-group">
+                            <label>Smântână/Frișcă (o porție):</label>
+                            <div class="frequency-options">
+                                <input type="radio" name="cream" value="never" id="cr1"><label for="cr1">Niciodată</label>
+                                <input type="radio" name="cream" value="1-3month" id="cr2"><label for="cr2">1-3/lună</label>
+                                <input type="radio" name="cream" value="1week" id="cr3"><label for="cr3">1/săpt</label>
+                                <input type="radio" name="cream" value="2-4week" id="cr4"><label for="cr4">2-4/săpt</label>
+                                <input type="radio" name="cream" value="5-6week" id="cr5"><label for="cr5">5-6/săpt</label>
+                                <input type="radio" name="cream" value="1day" id="cr6"><label for="cr6">1/zi</label>
+                                <input type="radio" name="cream" value="2-3day" id="cr7"><label for="cr7">2-3/zi</label>
+                                <input type="radio" name="cream" value="4-5day" id="cr8"><label for="cr8">4-5/zi</label>
+                                <input type="radio" name="cream" value="6plus" id="cr9"><label for="cr9">6+/zi</label>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Oul (o bucată):</label>
+                            <div class="frequency-options">
+                                <input type="radio" name="eggs" value="never" id="eg1"><label for="eg1">Niciodată</label>
+                                <input type="radio" name="eggs" value="1-3month" id="eg2"><label for="eg2">1-3/lună</label>
+                                <input type="radio" name="eggs" value="1week" id="eg3"><label for="eg3">1/săpt</label>
+                                <input type="radio" name="eggs" value="2-4week" id="eg4"><label for="eg4">2-4/săpt</label>
+                                <input type="radio" name="eggs" value="5-6week" id="eg5"><label for="eg5">5-6/săpt</label>
+                                <input type="radio" name="eggs" value="1day" id="eg6"><label for="eg6">1/zi</label>
+                                <input type="radio" name="eggs" value="2-3day" id="eg7"><label for="eg7">2-3/zi</label>
+                                <input type="radio" name="eggs" value="4-5day" id="eg8"><label for="eg8">4-5/zi</label>
+                                <input type="radio" name="eggs" value="6plus" id="eg9"><label for="eg9">6+/zi</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- CONDIMENTE ȘI SOSURI -->
+                    <div class="food-category">
+                        <h4>🧂 Condimente și Sosuri</h4>
+                        
+                        <div class="form-group">
+                            <label>Sare adăugată la mâncare:</label>
+                            <div class="radio-group">
+                                <label><input type="radio" name="saltUsage" value="never"> Niciodată</label>
+                                <label><input type="radio" name="saltUsage" value="rarely"> Rar</label>
+                                <label><input type="radio" name="saltUsage" value="sometimes"> Uneori</label>
+                                <label><input type="radio" name="saltUsage" value="often"> Adesea</label>
+                                <label><input type="radio" name="saltUsage" value="always"> Întotdeauna</label>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Sos de roșii/Ketchup (o porție):</label>
+                            <div class="frequency-options">
+                                <input type="radio" name="tomatoSauce" value="never" id="ts1"><label for="ts1">Niciodată</label>
+                                <input type="radio" name="tomatoSauce" value="1-3month" id="ts2"><label for="ts2">1-3/lună</label>
+                                <input type="radio" name="tomatoSauce" value="1week" id="ts3"><label for="ts3">1/săpt</label>
+                                <input type="radio" name="tomatoSauce" value="2-4week" id="ts4"><label for="ts4">2-4/săpt</label>
+                                <input type="radio" name="tomatoSauce" value="5-6week" id="ts5"><label for="ts5">5-6/săpt</label>
+                                <input type="radio" name="tomatoSauce" value="1day" id="ts6"><label for="ts6">1/zi</label>
+                                <input type="radio" name="tomatoSauce" value="2-3day" id="ts7"><label for="ts7">2-3/zi</label>
+                                <input type="radio" name="tomatoSauce" value="4-5day" id="ts8"><label for="ts8">4-5/zi</label>
+                                <input type="radio" name="tomatoSauce" value="6plus" id="ts9"><label for="ts9">6+/zi</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- SNACK-URI ȘI ALIMENTE PROCESATE -->
+                    <div class="food-category">
+                        <h4>🍟 Snack-uri și Alimente Procesate</h4>
+                        
+                        <div class="form-group">
+                            <label>Chips/Cartofi prăjiți (o porție):</label>
+                            <div class="frequency-options">
+                                <input type="radio" name="chips" value="never" id="ch1"><label for="ch1">Niciodată</label>
+                                <input type="radio" name="chips" value="1-3month" id="ch2"><label for="ch2">1-3/lună</label>
+                                <input type="radio" name="chips" value="1week" id="ch3"><label for="ch3">1/săpt</label>
+                                <input type="radio" name="chips" value="2-4week" id="ch4"><label for="ch4">2-4/săpt</label>
+                                <input type="radio" name="chips" value="5-6week" id="ch5"><label for="ch5">5-6/săpt</label>
+                                <input type="radio" name="chips" value="1day" id="ch6"><label for="ch6">1/zi</label>
+                                <input type="radio" name="chips" value="2-3day" id="ch7"><label for="ch7">2-3/zi</label>
+                                <input type="radio" name="chips" value="4-5day" id="ch8"><label for="ch8">4-5/zi</label>
+                                <input type="radio" name="chips" value="6plus" id="ch9"><label for="ch9">6+/zi</label>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Biscuiți/Prăjituri (o porție):</label>
+                            <div class="frequency-options">
+                                <input type="radio" name="biscuits" value="never" id="bs1"><label for="bs1">Niciodată</label>
+                                <input type="radio" name="biscuits" value="1-3month" id="bs2"><label for="bs2">1-3/lună</label>
+                                <input type="radio" name="biscuits" value="1week" id="bs3"><label for="bs3">1/săpt</label>
+                                <input type="radio" name="biscuits" value="2-4week" id="bs4"><label for="bs4">2-4/săpt</label>
+                                <input type="radio" name="biscuits" value="5-6week" id="bs5"><label for="bs5">5-6/săpt</label>
+                                <input type="radio" name="biscuits" value="1day" id="bs6"><label for="bs6">1/zi</label>
+                                <input type="radio" name="biscuits" value="2-3day" id="bs7"><label for="bs7">2-3/zi</label>
+                                <input type="radio" name="biscuits" value="4-5day" id="bs8"><label for="bs8">4-5/zi</label>
+                                <input type="radio" name="biscuits" value="6plus" id="bs9"><label for="bs9">6+/zi</label>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Ciocolată (o porție):</label>
+                            <div class="frequency-options">
+                                <input type="radio" name="chocolate" value="never" id="cx1"><label for="cx1">Niciodată</label>
+                                <input type="radio" name="chocolate" value="1-3month" id="cx2"><label for="cx2">1-3/lună</label>
+                                <input type="radio" name="chocolate" value="1week" id="cx3"><label for="cx3">1/săpt</label>
+                                <input type="radio" name="chocolate" value="2-4week" id="cx4"><label for="cx4">2-4/săpt</label>
+                                <input type="radio" name="chocolate" value="5-6week" id="cx5"><label for="cx5">5-6/săpt</label>
+                                <input type="radio" name="chocolate" value="1day" id="cx6"><label for="cx6">1/zi</label>
+                                <input type="radio" name="chocolate" value="2-3day" id="cx7"><label for="cx7">2-3/zi</label>
+                                <input type="radio" name="chocolate" value="4-5day" id="cx8"><label for="cx8">4-5/zi</label>
+                                <input type="radio" name="chocolate" value="6plus" id="cx9"><label for="cx9">6+/zi</label>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Mâncare rapidă/Fast food (o porție):</label>
+                            <div class="frequency-options">
+                                <input type="radio" name="fastFood" value="never" id="ff1"><label for="ff1">Niciodată</label>
+                                <input type="radio" name="fastFood" value="1-3month" id="ff2"><label for="ff2">1-3/lună</label>
+                                <input type="radio" name="fastFood" value="1week" id="ff3"><label for="ff3">1/săpt</label>
+                                <input type="radio" name="fastFood" value="2-4week" id="ff4"><label for="ff4">2-4/săpt</label>
+                                <input type="radio" name="fastFood" value="5-6week" id="ff5"><label for="ff5">5-6/săpt</label>
+                                <input type="radio" name="fastFood" value="1day" id="ff6"><label for="ff6">1/zi</label>
+                                <input type="radio" name="fastFood" value="2-3day" id="ff7"><label for="ff7">2-3/zi</label>
+                                <input type="radio" name="fastFood" value="4-5day" id="ff8"><label for="ff8">4-5/zi</label>
+                                <input type="radio" name="fastFood" value="6plus" id="ff9"><label for="ff9">6+/zi</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- SUPLIMENTE ȘI ALIMENTE SPECIALE -->
+                    <div class="food-category">
+                        <h4>💊 Suplimente și Alimente Speciale</h4>
+                        
+                        <div class="form-group">
+                            <label>Suplimente vitaminice/Minerale:</label>
+                            <div class="radio-group">
+                                <label><input type="radio" name="supplements" value="never"> Niciodată</label>
+                                <label><input type="radio" name="supplements" value="rarely"> Rar</label>
+                                <label><input type="radio" name="supplements" value="sometimes"> Uneori</label>
+                                <label><input type="radio" name="supplements" value="often"> Adesea</label>
+                                <label><input type="radio" name="supplements" value="daily"> Zilnic</label>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Miere (o lingură):</label>
+                            <div class="frequency-options">
+                                <input type="radio" name="honey" value="never" id="hn1"><label for="hn1">Niciodată</label>
+                                <input type="radio" name="honey" value="1-3month" id="hn2"><label for="hn2">1-3/lună</label>
+                                <input type="radio" name="honey" value="1week" id="hn3"><label for="hn3">1/săpt</label>
+                                <input type="radio" name="honey" value="2-4week" id="hn4"><label for="hn4">2-4/săpt</label>
+                                <input type="radio" name="honey" value="5-6week" id="hn5"><label for="hn5">5-6/săpt</label>
+                                <input type="radio" name="honey" value="1day" id="hn6"><label for="hn6">1/zi</label>
+                                <input type="radio" name="honey" value="2-3day" id="hn7"><label for="hn7">2-3/zi</label>
+                                <input type="radio" name="honey" value="4-5day" id="hn8"><label for="hn8">4-5/zi</label>
+                                <input type="radio" name="honey" value="6plus" id="hn9"><label for="hn9">6+/zi</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                                <!-- SECȚIUNEA 1B: ÎNTREBĂRI COMPORTAMENTALE FFQ (PAGINA 4/4) -->
+                <div class="section" data-section="1b">
+                    <div class="section-title">🍽️ Secțiunea 1B: Întrebări Comportamentale FFQ (Pagina 4/4)</div>
+                    
+                    <div class="section-description">
+                        Răspunde la următoarele întrebări despre obiceiurile tale alimentare din ultimul an.
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>1. Sunt alte alimente pe care le-ai mâncat mai mult de o dată pe săptămână?</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="otherFoodsFrequent" value="yes"> Da</label>
+                            <label><input type="radio" name="otherFoodsFrequent" value="no"> Nu</label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>2. Ce tip de lapte ai consumat cel mai des?</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="milkTypeFFQ" value="fullCream"> Lapte integral</label>
+                            <label><input type="radio" name="milkTypeFFQ" value="semiSkimmed"> Lapte semi-degresat</label>
+                            <label><input type="radio" name="milkTypeFFQ" value="skimmed"> Lapte degresat</label>
+                            <label><input type="radio" name="milkTypeFFQ" value="soya"> Lapte de soia</label>
+                            <label><input type="radio" name="milkTypeFFQ" value="none"> Nu consum lapte</label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>3. Cât lapte bei pe zi (inclusiv în ceai, cafea, cereale)?</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="milkAmount" value="none"> Niciunul</label>
+                            <label><input type="radio" name="milkAmount" value="quarter"> Sfert de litru</label>
+                            <label><input type="radio" name="milkAmount" value="half"> Jumătate de litru</label>
+                            <label><input type="radio" name="milkAmount" value="one"> Un litru</label>
+                            <label><input type="radio" name="milkAmount" value="more"> Mai mult de un litru</label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>4. Mănânci de obicei cereale la micul dejun?</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="breakfastCereals" value="yes"> Da</label>
+                            <label><input type="radio" name="breakfastCereals" value="no"> Nu</label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>5. Ce tip de grăsime folosești cel mai des pentru gătit?</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="cookingFatFFQ" value="butter"> Unt</label>
+                            <label><input type="radio" name="cookingFatFFQ" value="vegetableOil"> Ulei vegetal</label>
+                            <label><input type="radio" name="cookingFatFFQ" value="margarine"> Margarină</label>
+                            <label><input type="radio" name="cookingFatFFQ" value="lard"> Untuă/Grăsime</label>
+                            <label><input type="radio" name="cookingFatFFQ" value="none"> Nu gătesc</label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>6. Ce tip de grăsime folosești cel mai des pentru copt?</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="bakingFat" value="butter"> Unt</label>
+                            <label><input type="radio" name="bakingFat" value="vegetableOil"> Ulei vegetal</label>
+                            <label><input type="radio" name="bakingFat" value="margarine"> Margarină</label>
+                            <label><input type="radio" name="bakingFat" value="lard"> Untuă/Grăsime</label>
+                            <label><input type="radio" name="bakingFat" value="none"> Nu copt</label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>7. Cât de des mănânci mâncare prăjită acasă?</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="friedAtHome" value="daily"> Zilnic</label>
+                            <label><input type="radio" name="friedAtHome" value="1-3week"> 1-3 ori pe săptămână</label>
+                            <label><input type="radio" name="friedAtHome" value="4-6week"> 4-6 ori pe săptămână</label>
+                            <label><input type="radio" name="friedAtHome" value="lessWeek"> Mai puțin de o dată pe săptămână</label>
+                            <label><input type="radio" name="friedAtHome" value="never"> Niciodată</label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>8. Cât de des mănânci mâncare prăjită în afara casei?</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="friedAway" value="daily"> Zilnic</label>
+                            <label><input type="radio" name="friedAway" value="1-3week"> 1-3 ori pe săptămână</label>
+                            <label><input type="radio" name="friedAway" value="4-6week"> 4-6 ori pe săptămână</label>
+                            <label><input type="radio" name="friedAway" value="lessWeek"> Mai puțin de o dată pe săptămână</label>
+                            <label><input type="radio" name="friedAway" value="never"> Niciodată</label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>9. Ce faci cu grăsimea vizibilă din carne?</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="visibleFat" value="mostFat"> Mănânc cea mai mare parte din grăsime</label>
+                            <label><input type="radio" name="visibleFat" value="someFat"> Mănânc o parte din grăsime</label>
+                            <label><input type="radio" name="visibleFat" value="littleFat"> Mănânc cât mai puțin din grăsime</label>
+                            <label><input type="radio" name="visibleFat" value="noMeat"> Nu mănânc carne</label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>10. Cât de des mănânci carne la grătar sau coptă?</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="grilledMeat" value="daily"> Zilnic</label>
+                            <label><input type="radio" name="grilledMeat" value="1-3week"> 1-3 ori pe săptămână</label>
+                            <label><input type="radio" name="grilledMeat" value="4-6week"> 4-6 ori pe săptămână</label>
+                            <label><input type="radio" name="grilledMeat" value="lessWeek"> Mai puțin de o dată pe săptămână</label>
+                            <label><input type="radio" name="grilledMeat" value="never"> Niciodată</label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>11. Cum preferi carnea la grătar sau coptă?</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="meatCooking" value="wellDone"> Bine coptă/Maro închis</label>
+                            <label><input type="radio" name="meatCooking" value="medium"> Mediu</label>
+                            <label><input type="radio" name="meatCooking" value="rare"> Ușor coptă/Roz</label>
+                            <label><input type="radio" name="meatCooking" value="noMeat"> Nu mănânc carne</label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>12. Cât de des adaugi sare la mâncare în timp ce gătești?</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="saltCooking" value="always"> Întotdeauna</label>
+                            <label><input type="radio" name="saltCooking" value="usually"> De obicei</label>
+                            <label><input type="radio" name="saltCooking" value="sometimes"> Uneori</label>
+                            <label><input type="radio" name="saltCooking" value="rarely"> Rar</label>
+                            <label><input type="radio" name="saltCooking" value="never"> Niciodată</label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>13. Cât de des adaugi sare la mâncare la masă?</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="saltTable" value="always"> Întotdeauna</label>
+                            <label><input type="radio" name="saltTable" value="usually"> De obicei</label>
+                            <label><input type="radio" name="saltTable" value="sometimes"> Uneori</label>
+                            <label><input type="radio" name="saltTable" value="rarely"> Rar</label>
+                            <label><input type="radio" name="saltTable" value="never"> Niciodată</label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>14. Folosești înlocuitor de sare (ex: LoSalt)?</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="saltSubstitute" value="yes"> Da</label>
+                            <label><input type="radio" name="saltSubstitute" value="no"> Nu</label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>15. Iei suplimente (vitamine, minerale, ulei de pește, fibre)?</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="supplements" value="yes"> Da</label>
+                            <label><input type="radio" name="supplements" value="sometimes"> Uneori</label>
+                            <label><input type="radio" name="supplements" value="no"> Nu</label>
+                            <label><input type="radio" name="supplements" value="dontKnow"> Nu știu</label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>16. Mănânci pe fuga sau în picioare?</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="eatingOnTheGo" value="always"> Întotdeauna</label>
+                            <label><input type="radio" name="eatingOnTheGo" value="often"> Adesea</label>
+                            <label><input type="radio" name="eatingOnTheGo" value="sometimes"> Uneori</label>
+                            <label><input type="radio" name="eatingOnTheGo" value="rarely"> Rar</label>
+                            <label><input type="radio" name="eatingOnTheGo" value="never"> Niciodată</label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>17. Mănânci în fața televizorului sau calculatorului?</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="eatingScreen" value="always"> Întotdeauna</label>
+                            <label><input type="radio" name="eatingScreen" value="often"> Adesea</label>
+                            <label><input type="radio" name="eatingScreen" value="sometimes"> Uneori</label>
+                            <label><input type="radio" name="eatingScreen" value="rarely"> Rar</label>
+                            <label><input type="radio" name="eatingScreen" value="never"> Niciodată</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- SECȚIUNEA 2: HAD SCALE -->
+                <div class="section" data-section="2">
+                    <div class="section-title">😟 Secțiunea 2: Scara Anxietății și Depresiei (HADS)</div>
+                    
+                    <div class="section-description">
+                        Răspunde la următoarele întrebări despre cum te simți în prezent. Alege răspunsul care te descrie cel mai bine.
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Mă simt tensionat sau "strâns":</label>
+                        <div class="likert-scale">
+                            <input type="radio" name="hads1" value="3" id="h1_1"><label for="h1_1">Cea mai mare parte</label>
+                            <input type="radio" name="hads1" value="2" id="h1_2"><label for="h1_2">Mult din timp</label>
+                            <input type="radio" name="hads1" value="1" id="h1_3"><label for="h1_3">Din când în când</label>
+                            <input type="radio" name="hads1" value="0" id="h1_4"><label for="h1_4">Deloc</label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Mă gândesc la lucruri cu frică:</label>
+                        <div class="likert-scale">
+                            <input type="radio" name="hads2" value="3" id="h2_1"><label for="h2_1">Foarte mult</label>
+                            <input type="radio" name="hads2" value="2" id="h2_2"><label for="h2_2">Destul de mult</label>
+                            <input type="radio" name="hads2" value="1" id="h2_3"><label for="h2_3">Puțin</label>
+                            <input type="radio" name="hads2" value="0" id="h2_4"><label for="h2_4">Deloc</label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Gânduri îngrijorătoare îmi trec prin minte:</label>
+                        <div class="likert-scale">
+                            <input type="radio" name="hads3" value="3" id="h3_1"><label for="h3_1">Foarte mult</label>
+                            <input type="radio" name="hads3" value="2" id="h3_2"><label for="h3_2">Mult din timp</label>
+                            <input type="radio" name="hads3" value="1" id="h3_3"><label for="h3_3">Din când în când</label>
+                            <input type="radio" name="hads3" value="0" id="h3_4"><label for="h3_4">Rar</label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Pot sta ușor și mă simt relaxat:</label>
+                        <div class="likert-scale">
+                            <input type="radio" name="hads4" value="0" id="h4_1"><label for="h4_1">Sigur</label>
+                            <input type="radio" name="hads4" value="1" id="h4_2"><label for="h4_2">De obicei</label>
+                            <input type="radio" name="hads4" value="2" id="h4_3"><label for="h4_3">Nu prea des</label>
+                            <input type="radio" name="hads4" value="3" id="h4_4"><label for="h4_4">Deloc</label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Simt o frică ca "fluturi în stomac":</label>
+                        <div class="likert-scale">
+                            <input type="radio" name="hads5" value="0" id="h5_1"><label for="h5_1">Deloc</label>
+                            <input type="radio" name="hads5" value="1" id="h5_2"><label for="h5_2">Ocazional</label>
+                            <input type="radio" name="hads5" value="2" id="h5_3"><label for="h5_3">Destul de des</label>
+                            <input type="radio" name="hads5" value="3" id="h5_4"><label for="h5_4">Foarte des</label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Încă mă bucur de lucrurile pe care le-am obișnuit:</label>
+                        <div class="likert-scale">
+                            <input type="radio" name="hads6" value="0" id="h6_1"><label for="h6_1">Sigur, la fel</label>
+                            <input type="radio" name="hads6" value="1" id="h6_2"><label for="h6_2">Nu prea mult</label>
+                            <input type="radio" name="hads6" value="2" id="h6_3"><label for="h6_3">Doar puțin</label>
+                            <input type="radio" name="hads6" value="3" id="h6_4"><label for="h6_4">Aproape deloc</label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Pot râde și vedea partea amuzantă a lucrurilor:</label>
+                        <div class="likert-scale">
+                            <input type="radio" name="hads7" value="0" id="h7_1"><label for="h7_1">La fel ca întotdeauna</label>
+                            <input type="radio" name="hads7" value="1" id="h7_2"><label for="h7_2">Nu prea mult acum</label>
+                            <input type="radio" name="hads7" value="2" id="h7_3"><label for="h7_3">Sigur nu atât</label>
+                            <input type="radio" name="hads7" value="3" id="h7_4"><label for="h7_4">Deloc</label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Mă simt vesel:</label>
+                        <div class="likert-scale">
+                            <input type="radio" name="hads8" value="3" id="h8_1"><label for="h8_1">Deloc</label>
+                            <input type="radio" name="hads8" value="2" id="h8_2"><label for="h8_2">Nu prea des</label>
+                            <input type="radio" name="hads8" value="1" id="h8_3"><label for="h8_3">Uneori</label>
+                            <input type="radio" name="hads8" value="0" id="h8_4"><label for="h8_4">Cea mai mare parte</label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Mă simt încetinit:</label>
+                        <div class="likert-scale">
+                            <input type="radio" name="hads9" value="3" id="h9_1"><label for="h9_1">Aproape tot timpul</label>
+                            <input type="radio" name="hads9" value="2" id="h9_2"><label for="h9_2">Foarte des</label>
+                            <input type="radio" name="hads9" value="1" id="h9_3"><label for="h9_3">Uneori</label>
+                            <input type="radio" name="hads9" value="0" id="h9_4"><label for="h9_4">Deloc</label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Am pierdut interesul pentru aspectul meu:</label>
+                        <div class="likert-scale">
+                            <input type="radio" name="hads10" value="3" id="h10_1"><label for="h10_1">Sigur</label>
+                            <input type="radio" name="hads10" value="2" id="h10_2"><label for="h10_2">Nu mă îngrijesc</label>
+                            <input type="radio" name="hads10" value="1" id="h10_3"><label for="h10_3">Poate nu prea</label>
+                            <input type="radio" name="hads10" value="0" id="h10_4"><label for="h10_4">Mă îngrijesc la fel</label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Mă simt agitat și trebuie să mă mișc:</label>
+                        <div class="likert-scale">
+                            <input type="radio" name="hads11" value="3" id="h11_1"><label for="h11_1">Foarte mult</label>
+                            <input type="radio" name="hads11" value="2" id="h11_2"><label for="h11_2">Destul de mult</label>
+                            <input type="radio" name="hads11" value="1" id="h11_3"><label for="h11_3">Nu prea mult</label>
+                            <input type="radio" name="hads11" value="0" id="h11_4"><label for="h11_4">Deloc</label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Simt panică brusc:</label>
+                        <div class="likert-scale">
+                            <input type="radio" name="hads12" value="3" id="h12_1"><label for="h12_1">Foarte des</label>
+                            <input type="radio" name="hads12" value="2" id="h12_2"><label for="h12_2">Destul de des</label>
+                            <input type="radio" name="hads12" value="1" id="h12_3"><label for="h12_3">Nu prea des</label>
+                            <input type="radio" name="hads12" value="0" id="h12_4"><label for="h12_4">Deloc</label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Mă gândesc cu plăcere la viitor:</label>
+                        <div class="likert-scale">
+                            <input type="radio" name="hads13" value="0" id="h13_1"><label for="h13_1">La fel ca întotdeauna</label>
+                            <input type="radio" name="hads13" value="1" id="h13_2"><label for="h13_2">Puțin mai puțin</label>
+                            <input type="radio" name="hads13" value="2" id="h13_3"><label for="h13_3">Sigur mai puțin</label>
+                            <input type="radio" name="hads13" value="3" id="h13_4"><label for="h13_4">Aproape deloc</label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Pot să mă bucur de o carte bună sau program TV:</label>
+                        <div class="likert-scale">
+                            <input type="radio" name="hads14" value="0" id="h14_1"><label for="h14_1">Adesea</label>
+                            <input type="radio" name="hads14" value="1" id="h14_2"><label for="h14_2">Uneori</label>
+                            <input type="radio" name="hads14" value="2" id="h14_3"><label for="h14_3">Nu prea des</label>
+                            <input type="radio" name="hads14" value="3" id="h14_4"><label for="h14_4">Foarte rar</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- SECȚIUNEA 3: SENM (20 ÎNTREBĂRI) -->
+                <div class="section" data-section="3">
+                    <div class="section-title">🧠 Secțiunea 3: Percepții Nutriție-Sănătate Mentală (SENM)</div>
+                    
+                    <div class="section-description">
+                        Răspunde la următoarele afirmații pe o scală de la 1 (complet dezacord) la 5 (complet de acord).
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>1. Cred că o dietă echilibrată mă ajută mai bine să îmi gestionez stările de anxietate:</label>
+                        <div class="likert-scale">
+                            <input type="radio" name="senm1" value="1" id="s1_1"><label for="s1_1">1</label>
+                            <input type="radio" name="senm1" value="2" id="s1_2"><label for="s1_2">2</label>
+                            <input type="radio" name="senm1" value="3" id="s1_3"><label for="s1_3">3</label>
+                            <input type="radio" name="senm1" value="4" id="s1_4"><label for="s1_4">4</label>
+                            <input type="radio" name="senm1" value="5" id="s1_5"><label for="s1_5">5</label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>2. O dietă bogată în vitamine și minerale esențiale îmi influențează pozitiv sănătatea mentală:</label>
+                        <div class="likert-scale">
+                            <input type="radio" name="senm2" value="1" id="s2_1"><label for="s2_1">1</label>
+                            <input type="radio" name="senm2" value="2" id="s2_2"><label for="s2_2">2</label>
+                            <input type="radio" name="senm2" value="3" id="s2_3"><label for="s2_3">3</label>
+                            <input type="radio" name="senm2" value="4" id="s2_4"><label for="s2_4">4</label>
+                            <input type="radio" name="senm2" value="5" id="s2_5"><label for="s2_5">5</label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>3. Deficiențele de vitamine și minerale îmi agravează simptomele de anxietate sau depresie:</label>
+                        <div class="likert-scale">
+                            <input type="radio" name="senm3" value="1" id="s3_1"><label for="s3_1">1</label>
+                            <input type="radio" name="senm3" value="2" id="s3_2"><label for="s3_2">2</label>
+                            <input type="radio" name="senm3" value="3" id="s3_3"><label for="s3_3">3</label>
+                            <input type="radio" name="senm3" value="4" id="s3_4"><label for="s3_4">4</label>
+                            <input type="radio" name="senm3" value="5" id="s3_5"><label for="s3_5">5</label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>4. Observ o îmbunătățire a stării mele de spirit atunci când adopt o dietă echilibrată:</label>
+                        <div class="likert-scale">
+                            <input type="radio" name="senm4" value="1" id="s4_1"><label for="s4_1">1</label>
+                            <input type="radio" name="senm4" value="2" id="s4_2"><label for="s4_2">2</label>
+                            <input type="radio" name="senm4" value="3" id="s4_3"><label for="s4_3">3</label>
+                            <input type="radio" name="senm4" value="4" id="s4_4"><label for="s4_4">4</label>
+                            <input type="radio" name="senm4" value="5" id="s4_5"><label for="s4_5">5</label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>5. Observ o îmbunătățire a simptomelor de depresie atunci când adopt o dietă echilibrată și sănătoasă:</label>
+                        <div class="likert-scale">
+                            <input type="radio" name="senm5" value="1" id="s5_1"><label for="s5_1">1</label>
+                            <input type="radio" name="senm5" value="2" id="s5_2"><label for="s5_2">2</label>
+                            <input type="radio" name="senm5" value="3" id="s5_3"><label for="s5_3">3</label>
+                            <input type="radio" name="senm5" value="4" id="s5_4"><label for="s5_4">4</label>
+                            <input type="radio" name="senm5" value="5" id="s5_5"><label for="s5_5">5</label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>6. Cred că sănătatea mentală poate fi influențată semnificativ de alimentația zilnică:</label>
+                        <div class="likert-scale">
+                            <input type="radio" name="senm6" value="1" id="s6_1"><label for="s6_1">1</label>
+                            <input type="radio" name="senm6" value="2" id="s6_2"><label for="s6_2">2</label>
+                            <input type="radio" name="senm6" value="3" id="s6_3"><label for="s6_3">3</label>
+                            <input type="radio" name="senm6" value="4" id="s6_4"><label for="s6_4">4</label>
+                            <input type="radio" name="senm6" value="5" id="s6_5"><label for="s6_5">5</label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>7. Consumul frecvent de alimente procesate îmi afectează negativ starea emoțională și nivelul de energie:</label>
+                        <div class="likert-scale">
+                            <input type="radio" name="senm7" value="1" id="s7_1"><label for="s7_1">1</label>
+                            <input type="radio" name="senm7" value="2" id="s7_2"><label for="s7_2">2</label>
+                            <input type="radio" name="senm7" value="3" id="s7_3"><label for="s7_3">3</label>
+                            <input type="radio" name="senm7" value="4" id="s7_4"><label for="s7_4">4</label>
+                            <input type="radio" name="senm7" value="5" id="s7_5"><label for="s7_5">5</label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>8. În perioadele de stres, o dietă echilibrată mă ajută să îmi mențin stabilitatea emoțională:</label>
+                        <div class="likert-scale">
+                            <input type="radio" name="senm8" value="1" id="s8_1"><label for="s8_1">1</label>
+                            <input type="radio" name="senm8" value="2" id="s8_2"><label for="s8_2">2</label>
+                            <input type="radio" name="senm8" value="3" id="s8_3"><label for="s8_3">3</label>
+                            <input type="radio" name="senm8" value="4" id="s8_4"><label for="s8_4">4</label>
+                            <input type="radio" name="senm8" value="5" id="s8_5"><label for="s8_5">5</label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>9. Consumul regulat de alimente bogate în Omega-3 mă ajută să îmi mențin echilibrul emoțional:</label>
+                        <div class="likert-scale">
+                            <input type="radio" name="senm9" value="1" id="s9_1"><label for="s9_1">1</label>
+                            <input type="radio" name="senm9" value="2" id="s9_2"><label for="s9_2">2</label>
+                            <input type="radio" name="senm9" value="3" id="s9_3"><label for="s9_3">3</label>
+                            <input type="radio" name="senm9" value="4" id="s9_4"><label for="s9_4">4</label>
+                            <input type="radio" name="senm9" value="5" id="s9_5"><label for="s9_5">5</label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>10. Un aport suficient de carbohidrați complecși mă ajută să îmi gestionez mai bine simptomele de anxietate:</label>
+                        <div class="likert-scale">
+                            <input type="radio" name="senm10" value="1" id="s10_1"><label for="s10_1">1</label>
+                            <input type="radio" name="senm10" value="2" id="s10_2"><label for="s10_2">2</label>
+                            <input type="radio" name="senm10" value="3" id="s10_3"><label for="s10_3">3</label>
+                            <input type="radio" name="senm10" value="4" id="s10_4"><label for="s10_4">4</label>
+                            <input type="radio" name="senm10" value="5" id="s10_5"><label for="s10_5">5</label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>11. Cred că alimentația nu are un impact real asupra sănătății mele mentale:</label>
+                        <div class="likert-scale">
+                            <input type="radio" name="senm11" value="1" id="s11_1"><label for="s11_1">1</label>
+                            <input type="radio" name="senm11" value="2" id="s11_2"><label for="s11_2">2</label>
+                            <input type="radio" name="senm11" value="3" id="s11_3"><label for="s11_3">3</label>
+                            <input type="radio" name="senm11" value="4" id="s11_4"><label for="s11_4">4</label>
+                            <input type="radio" name="senm11" value="5" id="s11_5"><label for="s11_5">5</label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>12. Schimbările în dieta mea nu au niciun efect asupra stării mele de spirit:</label>
+                        <div class="likert-scale">
+                            <input type="radio" name="senm12" value="1" id="s12_1"><label for="s12_1">1</label>
+                            <input type="radio" name="senm12" value="2" id="s12_2"><label for="s12_2">2</label>
+                            <input type="radio" name="senm12" value="3" id="s12_3"><label for="s12_3">3</label>
+                            <input type="radio" name="senm12" value="4" id="s12_4"><label for="s12_4">4</label>
+                            <input type="radio" name="senm12" value="5" id="s12_5"><label for="s12_5">5</label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>13. Nu văd nicio legătură între ceea ce mănânc și nivelul meu de anxietate:</label>
+                        <div class="likert-scale">
+                            <input type="radio" name="senm13" value="1" id="s13_1"><label for="s13_1">1</label>
+                            <input type="radio" name="senm13" value="2" id="s13_2"><label for="s13_2">2</label>
+                            <input type="radio" name="senm13" value="3" id="s13_3"><label for="s13_3">3</label>
+                            <input type="radio" name="senm13" value="4" id="s13_4"><label for="s13_4">4</label>
+                            <input type="radio" name="senm13" value="5" id="s13_5"><label for="s13_5">5</label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>14. O dietă nesănătoasă nu îmi afectează semnificativ dispoziția:</label>
+                        <div class="likert-scale">
+                            <input type="radio" name="senm14" value="1" id="s14_1"><label for="s14_1">1</label>
+                            <input type="radio" name="senm14" value="2" id="s14_2"><label for="s14_2">2</label>
+                            <input type="radio" name="senm14" value="3" id="s14_3"><label for="s14_3">3</label>
+                            <input type="radio" name="senm14" value="4" id="s14_4"><label for="s14_4">4</label>
+                            <input type="radio" name="senm14" value="5" id="s14_5"><label for="s14_5">5</label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>15. Consumul de alimente procesate nu influențează deloc starea mea emoțională:</label>
+                        <div class="likert-scale">
+                            <input type="radio" name="senm15" value="1" id="s15_1"><label for="s15_1">1</label>
+                            <input type="radio" name="senm15" value="2" id="s15_2"><label for="s15_2">2</label>
+                            <input type="radio" name="senm15" value="3" id="s15_3"><label for="s15_3">3</label>
+                            <input type="radio" name="senm15" value="4" id="s15_4"><label for="s15_4">4</label>
+                            <input type="radio" name="senm15" value="5" id="s15_5"><label for="s15_5">5</label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>16. Nu cred că o dietă echilibrată mă ajută să gestionez simptomele de depresie sau anxietate:</label>
+                        <div class="likert-scale">
+                            <input type="radio" name="senm16" value="1" id="s16_1"><label for="s16_1">1</label>
+                            <input type="radio" name="senm16" value="2" id="s16_2"><label for="s16_2">2</label>
+                            <input type="radio" name="senm16" value="3" id="s16_3"><label for="s16_3">3</label>
+                            <input type="radio" name="senm16" value="4" id="s16_4"><label for="s16_4">4</label>
+                            <input type="radio" name="senm16" value="5" id="s16_5"><label for="s16_5">5</label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>17. Indiferent de ce mănânc, sănătatea mea mentală nu se schimbă:</label>
+                        <div class="likert-scale">
+                            <input type="radio" name="senm17" value="1" id="s17_1"><label for="s17_1">1</label>
+                            <input type="radio" name="senm17" value="2" id="s17_2"><label for="s17_2">2</label>
+                            <input type="radio" name="senm17" value="3" id="s17_3"><label for="s17_3">3</label>
+                            <input type="radio" name="senm17" value="4" id="s17_4"><label for="s17_4">4</label>
+                            <input type="radio" name="senm17" value="5" id="s17_5"><label for="s17_5">5</label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>18. Deficiențele nutriționale nu au nicio influență asupra stării mele mentale:</label>
+                        <div class="likert-scale">
+                            <input type="radio" name="senm18" value="1" id="s18_1"><label for="s18_1">1</label>
+                            <input type="radio" name="senm18" value="2" id="s18_2"><label for="s18_2">2</label>
+                            <input type="radio" name="senm18" value="3" id="s18_3"><label for="s18_3">3</label>
+                            <input type="radio" name="senm18" value="4" id="s18_4"><label for="s18_4">4</label>
+                            <input type="radio" name="senm18" value="5" id="s18_5"><label for="s18_5">5</label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>19. Mâncarea pe care o consum nu are nicio legătură cu modul în care mă simt emoțional:</label>
+                        <div class="likert-scale">
+                            <input type="radio" name="senm19" value="1" id="s19_1"><label for="s19_1">1</label>
+                            <input type="radio" name="senm19" value="2" id="s19_2"><label for="s19_2">2</label>
+                            <input type="radio" name="senm19" value="3" id="s19_3"><label for="s19_3">3</label>
+                            <input type="radio" name="senm19" value="4" id="s19_4"><label for="s19_4">4</label>
+                            <input type="radio" name="senm19" value="5" id="s19_5"><label for="s19_5">5</label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>20. Nutriția nu joacă niciun rol important în gestionarea sănătății mele mentale:</label>
+                        <div class="likert-scale">
+                            <input type="radio" name="senm20" value="1" id="s20_1"><label for="s20_1">1</label>
+                            <input type="radio" name="senm20" value="2" id="s20_2"><label for="s20_2">2</label>
+                            <input type="radio" name="senm20" value="3" id="s20_3"><label for="s20_3">3</label>
+                            <input type="radio" name="senm20" value="4" id="s20_4"><label for="s20_4">4</label>
+                            <input type="radio" name="senm20" value="5" id="s20_5"><label for="s20_5">5</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- NAVIGATION -->
+                <div class="navigation">
+                    <button type="button" class="nav-button" id="prevBtn" onclick="changeSection(-1)">← Înapoi</button>
+                    <span class="section-indicator"><span id="currentSection">1</span> / <span id="totalSections">4</span></span>
+                    <button type="button" class="nav-button" id="nextBtn" onclick="changeSection(1)">Înainte →</button>
+                </div>
+                
+                <button type="button" class="submit-button" id="submitBtn" onclick="submitForm()" style="display: none;">✓ Trimite Răspunsuri</button>
+            </form>
+            
+            <div id="successMessage" class="success-message">
+                ✓ Răspunsurile tale au fost salvate cu succes! Mulțumim pentru participare!
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        let currentSection = 0;
+        const totalSections = 5;
+        
+        function showSection(n) {
+            const sections = document.querySelectorAll('.section');
+            
+            if (n >= totalSections) {
+                n = totalSections - 1;
+            }
+            if (n < 0) {
+                n = 0;
+            }
+            
+            sections.forEach(section => section.classList.remove('active'));
+            sections[n].classList.add('active');
+            
+            document.getElementById('currentSection').textContent = n + 1;
+            document.getElementById('prevBtn').disabled = n === 0;
+            document.getElementById('nextBtn').style.display = n === totalSections - 1 ? 'none' : 'block';
+            document.getElementById('submitBtn').style.display = n === totalSections - 1 ? 'block' : 'none';
+            
+            const progress = ((n + 1) / totalSections) * 100;
+            document.querySelector('.progress-fill').style.width = progress + '%';
+            
+            currentSection = n;
+        }
+        
+        function changeSection(n) {
+            showSection(currentSection + n);
+        }
+        
+        function submitForm() {
+            const form = document.getElementById('mainForm');
+            const formData = new FormData(form);
+            const responses = {};
+            
+            for (let [key, value] of formData.entries()) {
+                responses[key] = value;
+            }
+            
+            const submission = {
+                timestamp: new Date().toISOString(),
+                responses: responses
+            };
+            
+            let submissions = JSON.parse(localStorage.getItem('questionnaire_submissions') || '[]');
+            submissions.push(submission);
+            localStorage.setItem('questionnaire_submissions', JSON.stringify(submissions));
+            
+            document.getElementById('successMessage').classList.add('show');
+            form.style.display = 'none';
+            document.querySelector('.navigation').style.display = 'none';
+            
+            setTimeout(() => {
+                window.location.href = 'unified_dashboard.html';
+            }, 2000);
+        }
+        
+        showSection(0);
+    </script>
+</body>
+</html>
